@@ -1,50 +1,187 @@
-# Welcome to your Expo app 👋
+# 🎵 Music Trainer - Aplicativo de Aprendizagem Musical
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+Um aplicativo completo de treino musical desenvolvido com React Native e Expo, que utiliza a biblioteca VexFlow para exibir partituras musicais de forma dinâmica e interativa.
 
-## Get started
+## 📱 Sobre o Projeto
 
-1. Install dependencies
+O Music Trainer é um aplicativo educacional que ajuda usuários a aprenderem a ler partituras musicais através de treinos interativos. O app gera notas aleatórias, exibe-as em uma partitura real e desafia o usuário a identificá-las corretamente.
 
-   ```bash
-   npm install
-   ```
+## ✨ Funcionalidades
 
-2. Start the app
+### 🏠 Tela Inicial (Home)
+- Menu principal com navegação intuitiva
+- Exibição da melhor pontuação (high score)
+- Acesso rápido às principais funcionalidades
 
-   ```bash
-   npx expo start
-   ```
+### 🎼 Treino Musical
+- Geração aleatória de partituras com VexFlow
+- Sistema de reconhecimento de notas
+- Feedback visual imediato (acerto/erro)
+- Pontuação em tempo real
+- 10 notas por treino
+- Progresso visível durante o treino
 
-In the output, you'll find options to open the app in a
+### ⭐ Sistema de Pontuação
+- **Pontuação atual**: Pontos do treino em andamento (+1 por acerto)
+- **High Score**: Melhor pontuação já alcançada (persistente)
+- **Histórico**: Registro de todos os treinos realizados
+- Armazenamento local com AsyncStorage
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+### 📊 Meu Desempenho
+- Visualização do high score
+- Média de pontuação
+- Total de treinos realizados
+- Histórico completo com:
+  - Data e hora de cada treino
+  - Pontuação obtida
+  - Número de acertos/erros
+  - Percentual de precisão
+  - Destaque para recordes
 
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
+### ⚙️ Configurações
+- Opções de som e vibração
+- Limpar todos os dados
+- Informações sobre o aplicativo
 
-## Get a fresh project
+## 🛠️ Tecnologias Utilizadas
 
-When you're ready, run:
+- **React Native**: Framework para desenvolvimento mobile
+- **Expo**: Plataforma de desenvolvimento
+- **Expo Router**: Sistema de navegação file-based
+- **TypeScript**: Tipagem estática
+- **VexFlow**: Renderização de partituras musicais
+- **react-native-webview**: Integração do VexFlow
+- **@react-native-async-storage/async-storage**: Armazenamento local
 
-```bash
-npm run reset-project
+## 📦 Estrutura do Projeto
+
+```
+music-press/
+├── app/                      # Telas do aplicativo (Expo Router)
+│   ├── _layout.tsx          # Layout raiz e configuração de navegação
+│   ├── index.tsx            # Tela inicial (Home)
+│   ├── training.tsx         # Tela de treino musical
+│   ├── performance.tsx      # Tela de desempenho
+│   └── settings.tsx         # Tela de configurações
+├── components/              # Componentes reutilizáveis
+│   └── VexFlowScore.tsx    # Componente de partitura com VexFlow
+├── services/               # Serviços e lógica de negócio
+│   └── storage.ts          # Serviço de armazenamento (AsyncStorage)
+├── utils/                  # Utilitários
+│   └── musicGenerator.ts   # Gerador de notas aleatórias
+├── types/                  # Definições de tipos TypeScript
+│   └── index.ts            # Tipos principais do aplicativo
+└── assets/                 # Recursos estáticos (imagens, etc)
 ```
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+## 🚀 Como Executar
 
-## Learn more
+### Pré-requisitos
+- Node.js instalado (versão 18 ou superior)
+- npm ou yarn
+- Expo Go instalado no dispositivo móvel (iOS ou Android)
 
-To learn more about developing your project with Expo, look at the following resources:
+### Instalação
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+1. Clone o repositório:
+```bash
+git clone <url-do-repositorio>
+cd music-press
+```
 
-## Join the community
+2. Instale as dependências:
+```bash
+npm install
+```
 
-Join our community of developers creating universal apps.
+3. Inicie o servidor de desenvolvimento:
+```bash
+npm start
+# ou
+npx expo start
+```
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+4. Escaneie o QR Code com:
+   - **Android**: App Expo Go
+   - **iOS**: Câmera nativa do iPhone
+
+### Scripts Disponíveis
+
+```bash
+npm start          # Inicia o servidor Expo
+npm run android    # Abre no emulador Android
+npm run ios        # Abre no simulador iOS
+npm run web        # Abre no navegador
+npm run lint       # Executa o linter
+```
+
+## 🎯 Como Usar o Aplicativo
+
+1. **Iniciar**: Abra o app e toque em "Iniciar Treino"
+2. **Treinar**: Observe a partitura gerada e identifique a nota destacada (em verde)
+3. **Responder**: Selecione a nota correta entre as opções disponíveis
+4. **Progredir**: Continue até completar as 10 notas do treino
+5. **Resultados**: Veja sua pontuação e estatísticas ao final
+6. **Desempenho**: Acesse "Meu Desempenho" para ver histórico completo
+
+## 🎼 Integração com VexFlow
+
+O VexFlow é integrado através de uma WebView que renderiza HTML/JavaScript:
+
+```typescript
+// Exemplo de integração
+<WebView
+  source={{ html: vexFlowHTML }}
+  onMessage={handleMessage}
+/>
+```
+
+A partitura é gerada dinamicamente com:
+- Clave de Sol (treble clef)
+- Notas de C4 a C5
+- Durações variadas (semibreve, mínima, semínima)
+- Destaque visual da nota atual
+
+## 💾 Armazenamento de Dados
+
+Os dados são salvos localmente usando AsyncStorage:
+
+```typescript
+// Estrutura dos dados salvos
+{
+  "@music_trainer:high_score": "15",
+  "@music_trainer:history": [
+    {
+      "score": 12,
+      "date": "2025-12-08T10:30:00Z",
+      "notesTotal": 10,
+      "correctNotes": 12
+    }
+  ]
+}
+```
+
+## 🔮 Expansões Futuras
+
+O aplicativo foi projetado para ser facilmente expansível:
+
+- ✅ Sistema de níveis (iniciante → avançado)
+- ✅ Identificação de notas por microfone
+- ✅ Treinos de ritmo
+- ✅ Treinos de intervalos musicais
+- ✅ Suporte a diferentes claves (fá, dó)
+- ✅ Modo multiplayer/competitivo
+- ✅ Conquistas e badges
+- ✅ Gráficos de progresso detalhados
+
+## 📝 Licença
+
+Este projeto foi desenvolvido para fins educacionais.
+
+## 👨‍💻 Desenvolvimento
+
+Desenvolvido com React Native, Expo e VexFlow.
+
+---
+
+**🎵 Pratique todos os dias para melhorar suas habilidades musicais!**
